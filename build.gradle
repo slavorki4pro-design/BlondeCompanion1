@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+}
+
+group = project.maven_group
+version = project.mod_version
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// This project repackages the compiled classes and resources from the supplied
+// Fabric mod JAR. The original JAR did not contain Java source files.
+tasks.named('jar') {
+    archiveBaseName = project.archives_base_name
+    archiveVersion = project.mod_version
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
